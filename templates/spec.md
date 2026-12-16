@@ -1,7 +1,7 @@
 # [Feature]
 
 ## Goal
-[Who does what, and what changes on screen?]
+[Who does what, and what observable result should follow?]
 
 ## Scope
 - Include [behavior]
@@ -12,7 +12,7 @@
 - Trigger and input [example]
 - Expected output [example]
 - Access and persistence [owner, lifetime, storage]
-- Empty, invalid and failed states [visible result and recovery]
+- Empty, invalid and failed states [observable result and recovery]
 
 ## Acceptance checks
 - Given [starting state], when [action], then [observable result].

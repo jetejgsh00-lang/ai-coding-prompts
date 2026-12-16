@@ -1,15 +1,15 @@
 # Design a feature
 
-Start with one user action and its visible result. Map the existing path through UI, state, API, storage and external services. Skip layers the action never touches.
+Start with one action and an observable result. Trace the current entry point, logic, data and output. For a new project, identify the minimum needed to run that path.
 
-1. Name the source of truth and who may read or change it.
-2. Define the smallest contract. Give one input, one successful result and one failure the UI must handle.
-3. Reuse existing modules. List each changed file and its responsibility. Add an abstraction only for a concrete boundary or repeated behavior.
-4. Build one complete path first. Defer independent features and cosmetic variants.
-5. If two designs are viable, compare the same criteria for both. Include migration cost, failure recovery and maintenance. Recommend one.
+1. Find existing behavior to reuse. Check callers, data formats, configuration and integrations for conflicts. State which existing behavior must survive.
+2. Name the source of truth and who may read or change it. Define one input, one success and one failure the caller must handle.
+3. List the necessary files, their responsibilities and dependencies. Introduce a layer only when it solves a concrete problem.
+4. Deliver one working path first. Defer independent features. If two designs are viable, compare migration cost, failure recovery and maintenance before recommending one.
 
-## Example
+## Examples
 
-For a note editor with a desktop widget, first save one note and reopen it under the same account. Decide whether local storage or the server owns the latest version before adding sync. Define what happens when two devices edit offline.
+- Desktop editor → save one note and reopen it under the same account. Decide how offline changes interact with server copies before adding sync.
+- Command line → read a sample file, calculate a total and print it. Define how invalid rows affect the exit status.
 
-Return the data flow, build order, first check and one unresolved decision if needed. Use templates/structure.md for a requested written plan.
+Return the flow, impact, build order and first check. Use templates/structure.md when a written plan is useful.

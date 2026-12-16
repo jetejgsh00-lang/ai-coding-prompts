@@ -1,7 +1,7 @@
 # [Project] structure
 
 ## First working path
-[User action] → [UI or entry point] → [logic] → [storage or integration] → [visible result]
+[Input or action] → [entry point] → [logic] → [output or state change]
 
 ## Affected files
 | Path | Existing or new | Responsibility | Depends on |
@@ -12,6 +12,7 @@
 - Source of truth [data owner]
 - Contract [request, response and failure]
 - Local and external data [what stays, what leaves]
+- Impact [callers, stored formats and compatibility]
 - Decision [chosen approach and trade-off]
 
 ## Build order

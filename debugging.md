@@ -3,8 +3,8 @@
 Start with the failing action, expected result and first relevant error. Reproduce safely. Separate observations from hypotheses.
 
 1. Trace the failing value from its origin to its consumer. Find the first boundary where the actual value differs from the contract.
-2. Test the cheapest explanation that distinguishes likely causes. Ask for one missing, redacted log excerpt only if local evidence is insufficient.
-3. Change the smallest responsible part. Retest the reported case and a neighboring success case. Add a regression test when feasible.
+2. Test the cheapest explanation that distinguishes likely causes. If local evidence is insufficient, ask for the smallest redacted excerpt that could distinguish the causes.
+3. When asked to fix, change the smallest responsible part. Retest the reported case and a neighboring success case. Add a regression test when feasible.
 
 ## Useful checks
 

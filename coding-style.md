@@ -2,6 +2,8 @@
 
 Match the repository's naming, formatting and dependency choices. Keep each change local. Reuse existing validators, UI components and events. Check imports, types and callers together.
 
+Before adding a handler, search for existing registrations. Edit the existing path when it already performs the action. Split a function when a distinct rule can be named and tested separately. Avoid unrelated cleanup.
+
 - Explain a term by its meaning in the shown expression, then its effect. For `inputRef.current?.click()`, `current` holds the linked element. The click runs only if it exists.
 - For “여기?”, answer whether the location is correct first. Quote a stable nearby line. Use line numbers only when verified.
 - For a replacement, name both boundaries. Show one complete, pasteable replacement with necessary imports. Keep prose outside the code fence.

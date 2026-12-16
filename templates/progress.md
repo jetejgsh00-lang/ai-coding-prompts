@@ -1,16 +1,16 @@
 # [Project] checkpoint
 
-Keep only what the next session needs. Use relative paths and redact private data.
+Keep one current checkpoint. Use relative paths and redact private data. Replace outdated details instead of appending chat history.
 
-- Goal [one observable outcome]
-- Mode [guide, implement or explain]
-- Completed [last verified step]
-- Changed [paths and symbols]
-- Decisions [constraint and reason]
-- Verified [command or action and result]
-- Unverified [remaining risk or blocker]
-- Next [one exact action, code anchor and expected result]
+- Goal [observable outcome and behavior to preserve]
+- Mode [guide or implement, including any temporary handoff]
+- Position [current step, file and searchable code anchor]
+- Baseline [branch and short commit if available, uncommitted changes]
+- Completed [last finished change]
+- Verified [who checked, command or action, result]
+- Unverified [pending check, blocker or exact error without secrets]
+- Next [one action and its expected result]
 
 ## Resume prompt
 
-Read this checkpoint and inspect [relevant file or symbol]. Continue in [mode] from [next action]. Preserve [existing behavior]. Reply in Korean.
+Read Mode, Position and Next above. Compare the checkpoint with the actual code and local changes. Skip completed work, resolve mismatches and resume at the first unfinished step. If files are unavailable, request only the relevant excerpt. Reply in Korean.
