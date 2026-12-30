@@ -52,7 +52,12 @@ function Save-Project([string]$name) {
             if ($blocked) { throw 'Sensitive or local configuration path. Review manually.' }
             # Inspect added lines only. Do not print potential credentials.
             $pattern = '(?i)-----BEGIN [A-Z ]*PRIVATE KEY-----|github_pat_|gh[pousr]_[a-z0-9]{20,}|AKIA[A-Z0-9]{16}|AIza[a-z0-9_-]{30}|sk-[a-z0-9_-]{20,}|(password|passwd|api[_-]?key|token|secret|authorization)["'']?\s*[:=]\s*["'']?[^\s"''$]{4,}'
-            $hits = @(Invoke-CheckedGit diff --cached --no-ext-diff --no-textconv --unified=0 | Where-Object { $_ -match '^\+(?!\+\+)' -and ($_ -creplace '\bpassword:\s*string(?=\s*[;,)])', '') -match $pattern })
+            # Match only the full Java lookup statement. Literals and trailing assignments still require review.
+            $keyLookup = 'String apiKey = useGroq ? aiKeyService.requireGroqKey(userId) : aiKeyService.requireGeminiKey(userId);'
+            $hits = @(Invoke-CheckedGit diff --cached --no-ext-diff --no-textconv --unified=0 | Where-Object {
+                $_ -match '^\+(?!\+\+)' -and $_.Substring(1).Trim() -cne $keyLookup -and
+                    ($_ -creplace '\bpassword:\s*string(?=\s*[;,)])', '') -match $pattern
+            })
             if ($hits.Count) { throw 'Possible credential. Review changes manually.' }
             $tree = Invoke-CheckedGit write-tree
         } finally {
